@@ -12,6 +12,7 @@
   --neon-green: #39ff14;
   --neon-yellow: #fff700;
   --hot-pink: #ff007f;
+  --bg-arrietas: #141414;
 }
 
 * {
@@ -21,7 +22,6 @@
 }
 
 html {
-  font-size: 100%;
   scroll-behavior: smooth;
 }
 
@@ -35,7 +35,6 @@ body {
 img {
   max-width: 100%;
   height: auto;
-  display: block;
 }
 
 /* ================= BARRA SUPERIOR MSN ================= */
@@ -89,10 +88,10 @@ img {
   padding: 3.5rem 1.25rem 2rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  justify-content: center;
   align-items: center;
   text-align: center;
-  gap: 1.25rem;
+  gap: 60px;
   position: relative;
 }
 
@@ -123,6 +122,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  text-wrap: balance;
 }
 
 .times-headline {
@@ -147,6 +147,7 @@ img {
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0.15rem 0.15rem 0 #000000);
   transform: skewX(-6deg);
+  text-transform: uppercase;
 }
 
 .subtitle {
@@ -156,6 +157,7 @@ img {
   flex-direction: column;
   gap: 0.4rem;
   max-width: 32rem;
+  text-wrap: balance;
 }
 
 .punchline {
@@ -169,7 +171,7 @@ img {
 /* ================= VENTANAS ESTILO WINDOWS / MSN ================= */
 .window-box {
   width: 100%;
-  max-width: 28rem;
+  max-width: 425px;
   background-color: var(--win-gray);
   color: #000000;
   border-top: 0.18rem solid var(--win-border-light);
@@ -179,6 +181,8 @@ img {
   box-shadow: 0.4rem 0.4rem 0 rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
+  padding: 10px;
+  text-wrap: balance;
 }
 
 .window-header {
@@ -297,29 +301,42 @@ input[type="number"] {
 /* ================= GALERÍAS, MEMES Y TARJETAS DE DATOS ================= */
 .comparison-gallery {
   width: 100%;
-  max-width: 32rem;
+  max-width: 1280px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+
+figure:first-child {
+    transform: rotate(-2deg);
+  }
+
+  figure:last-child {
+    transform: rotate(2deg);
+  }
 }
 
 .photo-card {
-  flex: 1 1 12rem;
-  max-width: 14rem;
   background-color: #ffffff;
   padding: 0.5rem;
   border: 0.2rem solid #000000;
   box-shadow: 0.35rem 0.35rem 0 rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  align-content: center;
+  gap: 12px;
+  height: fit-content;
+
+  img {
+    height: 45vh;
+    width: fit-content;
+  }
 }
 
 .photo-card figcaption {
   font-family: var(--font-times);
   font-weight: 700;
   font-size: 0.9rem;
+  color: black;
 }
 
 .meme-frame {
@@ -359,6 +376,7 @@ input[type="number"] {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  color: black;
 }
 
 .data-card {
@@ -483,12 +501,19 @@ input[type="number"] {
 }
 
 .slide-opt2 {
-  background: linear-gradient(160deg, #fff700 0%, #ff007f 100%);
+  /*background: linear-gradient(160deg, #fff700 0%, #ff007f 100%);*/
+  background: var(--bg);
+  background-image: radial-gradient(#ffffff12 1px, transparent 1.2px);
+  color: white;
 }
 
 .slide-bonus {
   background: radial-gradient(circle at top, #4a0072 0%, #120024 75%, #000000 100%);
   color: #ffffff;
+
+  figcaption {
+    color: black;
+  }
 }
 
 .slide-census {

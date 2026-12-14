@@ -1,17 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Gerencia - 10 Años</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <header class="msn-topbar">
     <p class="msn-status">
       <span class="status-indicator" aria-hidden="true"></span>
       <span>La Gerencia ha iniciado sesión...</span>
+      <!-- podemos hacer una animación de que se escriban los puntitos suspensivos o que el color del login cambie una vez que iniciamos? -->
     </p>
     <p class="msn-controls" aria-hidden="true">_ □ X</p>
   </header>
@@ -25,60 +28,48 @@
           <h1 id="titulo-login">¿Quién sos?</h1>
         </header>
         <form class="login-form" action="#aniversario">
-          <label for="invitado-nombre">Escribí tu nombre (o apodo, si te conocemos así):</label>
-          <input type="text" id="invitado-nombre" name="nombre" placeholder="Ej: El Primo / La Tía" required>
+          <label for="invitado-nombre">Escribí tu nombre (o apodo):</label>
+          <input type="text" id="invitado-nombre" name="nombre" placeholder="Ej: La Tía Mari y familia / El rengo "
+            required>
           <a href="#aniversario" class="retro-btn btn-primary">
-            <span>Iniciar sesión</span>
-            <!-- COMPLETAR LINK EMOJI MSN LENTES DE SOL -->
-            <img src="" alt="Emoticon MSN con lentes de sol" class="msn-emoji">
+            <span>Iniciar sesión &#128526</span>
           </a>
         </form>
+        <!-- no sé cómo hacer para que se recopile la info en una base de datos y que apretar el iniciar sesión scrollee a la pantalla siguiente -->
       </article>
-      <p class="scroll-cue">Completá tu nombre y bajá para ver el resumen</p>
     </section>
 
     <!-- PANTALLA 1: ANIVERSARIO -->
     <section id="aniversario" class="slide slide-anniversary" aria-labelledby="titulo-aniversario">
-      <header class="slide-header">
-        <p class="kicker">El <time datetime="2026-08-14">14 de agosto</time> la gerencia cumplió</p>
-        <h2 id="titulo-aniversario" class="wordart-headline">10 AÑOS</h2>
-        <p class="subtitle">desde su fundación.</p>
-      </header>
+      <hgroup class="slide-header">
+        <p class="kicker">Este <time datetime="2026-08-14">14 de agosto</time> la gerencia cumplió</p>
+        <h2 id="titulo-aniversario" class="wordart-headline">10 años</h2>
+        <p class="subtitle">desde su fundación</p>
+      </hgroup>
 
-      <figure class="comparison-gallery">
+      <div class="comparison-gallery">
         <figure class="photo-card">
-          <!-- COMPLETAR LINK FOTO NOVIOS HACE 10 AÑOS -->
-          <img src="" alt="Foto de los novios hace diez años">
-          <figcaption>Fundación (Hace 10 años)</figcaption>
+          <img src="img/primer-foto.jpg" alt="Foto de los novios hace diez años">
+          <figcaption>Fundación (14/08/16)</figcaption>
         </figure>
         <figure class="photo-card">
           <!-- COMPLETAR LINK FOTO NOVIOS ACTUAL -->
           <img src="" alt="Foto actual de los novios">
-          <figcaption>Actualidad (Sobrevivientes)</figcaption>
+          <figcaption>Diez años después</figcaption>
         </figure>
-      </figure>
-
-      <footer class="msn-footer-bar">
-        <span>Estado: La gerencia no se cansa - En línea</span>
-      </footer>
+      </div>
     </section>
 
     <!-- PANTALLA 2: EL PROBLEMA TÉCNICO -->
     <section id="problema" class="slide slide-cold" aria-labelledby="titulo-problema">
       <h2 id="titulo-problema" class="comic-headline">
         <span>Íbamos a festejarlo ese día,</span>
-        <span>pero hacía mucho frío y llovía.</span>
+        <span>pero hacía mucho frío y llovía</span>
       </h2>
 
       <figure class="meme-frame">
         <figcaption class="badge-alert">-10°C</figcaption>
-        <!-- COMPLETAR LINK GIF MEME PINGU ENOJADO CON CARTA DE CORAZÓN -->
-        <img src="" alt="Meme de Pingu enojado sosteniendo una carta con un corazón">
-        <figcaption class="msn-caption">
-          <span>Estado: Congelados (brb)</span>
-          <!-- COMPLETAR LINK EMOJI MSN LLORANDO -->
-          <img src="" alt="Emoticon MSN llorando" class="msn-emoji">
-        </figcaption>
+        <img src="img/pingu-enojado.gif" alt="Meme de Pingu enojado sosteniendo una carta con un corazón">
       </figure>
     </section>
 
@@ -87,15 +78,21 @@
       <h2 id="titulo-fecha" class="comic-headline">
         <span>Así que lo movimos al</span>
         <span class="date-correction">
-          <del datetime="2027-02-14">14</del>
+          <del datetime="2027-02-14">14*</del>
           <ins datetime="2027-02-13">13 de febrero</ins>
         </span>
       </h2>
 
+      <figure class="meme-frame">
+        <img src="img/terminator-valentin.gif" alt="Meme de San Valentin">
+      </figure>
+
       <article class="window-box calendar-note">
-        <p class="note-highlight">El 14 cae domingo y no somos tan irresponsables.</p>
-        <p>Vacaciones, calorcito y San Valentín.</p>
+        <p class="note-highlight">*El 14 cae domingo y no somos (tan) irresponsables. Vacaciones, calorcito y San
+          Valentín</p>
       </article>
+
+
     </section>
 
     <!-- PANTALLA 4: MODALIDADES -->
@@ -104,9 +101,9 @@
         <span>Tu itinerario tiene</span>
         <span class="times-emphasis">2 modalidades</span>
       </h2>
-      <p class="subtitle">Podés elegir una o hacer el combo completo.</p>
+      <p class="subtitle">Podés elegir una o hacer el combo completo</p>
 
-      <ul class="mode-pills">
+      <ul class="mode-pills"> <!--podemos meter unos hovers/clicks con gradientes si es de día o de noche animados-->
         <li>Modalidad 1: Mediodía al sol</li>
         <li>Modalidad 2: Noche en Temperley</li>
         <li>Extra: Para los que aguantan</li>
@@ -115,11 +112,12 @@
 
     <!-- PANTALLA 5: OPCIÓN 1 -->
     <section id="opcion-1" class="slide slide-opt1" aria-labelledby="titulo-opt1">
-      <header class="slide-header">
+      <hgroup class="slide-header">
         <p class="kicker">OPCIÓN 1</p>
         <h2 id="titulo-opt1" class="comic-headline">Almuerzo tranqui</h2>
-        <p class="subtitle">Inauguración oficial del patio 0km.</p>
-      </header>
+        <p class="subtitle">Inauguración oficial del patio 0km</p>
+        <p class="subtitle">Pedimos un aporte comestible o bebible</p>
+      </hgroup>
 
       <article class="data-card">
         <p class="data-item">
@@ -128,65 +126,60 @@
         </p>
         <address class="data-item">
           <span class="data-label">Lugar:</span>
-          <!-- COMPLETAR DIRECCIÓN DE LA CASA -->
-          <span>DIRECCIÓN DE CASA ACÁ</span>
+          <span>Cangallo 481, Temperley</span>
         </address>
       </article>
 
       <figure class="sticker-box">
-        <!-- COMPLETAR LINK CLIPART SOL CON LENTES O PARRILLA -->
-        <img src="" alt="Ilustración retro de sol radiante">
+        <img src="img/casa4.jpg" alt="Ilustración retro de sol radiante">
+        <figcaption>*hay pelopincho para mojar los pies</figcaption>
       </figure>
     </section>
 
     <!-- PANTALLA 6: OPCIÓN 2 -->
     <section id="opcion-2" class="slide slide-opt2" aria-labelledby="titulo-opt2">
-      <header class="slide-header">
+      <hgroup class="slide-header">
         <p class="kicker">OPCIÓN 2</p>
         <h2 id="titulo-opt2" class="comic-headline">Merienda y cena</h2>
-        <p class="subtitle">
-          <span>En Arrietas, el mejor de Temperley (a unas cuadras de casa).</span>
-          <span class="punchline">La comida te la pagás vos porque no alcanzó para catering.</span>
-        </p>
-      </header>
+        <p>En Arrietas, el mejor bar de Temperley (a unas cuadras de casa)</p>
+        <img src="img/arrietas.webp" alt="">
+      </hgroup>
+
+      <div class="subtitle">
+
+        <span class="punchline">La comida te la pagás vos porque no alcanzó para catering</span>
+      </div>
 
       <article class="data-card">
         <p class="data-item">
           <span class="data-label">Horario:</span>
-          <span>De <time datetime="19:00">19:00</time> a <time datetime="02:00">02:00 am</time></span>
+          <span>De <time datetime="19:00">19</time> a <time datetime="02:00">02 am</time></span>
         </p>
         <address class="data-item">
           <span class="data-label">Lugar:</span>
-          <!-- COMPLETAR DIRECCIÓN DE ARRIETAS TEMPERLEY -->
-          <span>Arrietas - DIRECCIÓN ACÁ, Temperley</span>
+          <span>Av. Almte. Brown 3589, Temperley</span>
         </address>
       </article>
 
       <figure class="meme-frame">
         <!-- COMPLETAR LINK MEME DE POBREZA / BILLETERA VACÍA -->
-        <img src="" alt="Meme de billetera vacía sin presupuesto">
-        <figcaption class="msn-caption">Presupuesto: $0 (No hay plata)</figcaption>
+        <img src="img/billetera.gif" alt="Meme de billetera vacía sin presupuesto">
       </figure>
     </section>
 
     <!-- PANTALLA 7: BONUS TRACK -->
     <section id="bonus" class="slide slide-bonus" aria-labelledby="titulo-bonus">
       <header class="slide-header">
-        <h2 id="titulo-bonus" class="wordart-headline">BONUS TRACK</h2>
+        <h2 id="titulo-bonus" class="wordart-headline">After</h2>
         <p class="subtitle">
-          <span>Si todavía estás manija, la seguimos en casa.</span>
-          <span class="times-emphasis">Patio nuevo, versión nocturna.</span>
+          <span>Si seguís manija la seguimos en casa</span>
+          <span class="times-emphasis">Patio nuevo, versión nocturna</span>
         </p>
       </header>
 
       <figure class="meme-frame">
-        <!-- COMPLETAR LINK GIF MEME DE LA PELÍCULA QUÉ PASÓ AYER -->
-        <img src="" alt="Meme de fiesta de la película Qué pasó ayer">
-        <figcaption class="msn-caption">
-          <span>Suena: Temazo_de_boliche.mp3</span>
-          <!-- COMPLETAR LINK EMOJI MSN FIESTA -->
-          <img src="" alt="Emoticon MSN de fiesta" class="msn-emoji">
-        </figcaption>
+        <img src="img/after.gif" alt="Emojis muy borrachos bailando">
+        <figcaption>Traer o aportar para bebida</figcaption>
       </figure>
     </section>
 
@@ -204,7 +197,7 @@
             <legend>¿Cuántos son en tu equipo?</legend>
             <label for="cantidad-personas">Cantidad de personas:</label>
             <input type="number" id="cantidad-personas" name="cantidad" min="1" max="15" value="1">
-          </fieldset>
+          </fieldset> <!--si la respuesta es más de uno debería aparecer un campo para poner quiénes son los otros y además cambiar de singular a plural las opciones-->
 
           <fieldset class="form-group">
             <legend>¿A qué instancia se suman?</legend>
@@ -218,7 +211,7 @@
             </label>
             <label class="check-option">
               <input type="checkbox" name="evento" value="bonus">
-              <span>Bonus Track: Nocturna en el patio</span>
+              <span>Los quiero a los dos</span>
             </label>
           </fieldset>
         </form>
@@ -233,24 +226,24 @@
         </header>
 
         <form class="souvenir-form">
-          <p class="form-intro">Para ir calculando producción, votá qué te gustaría llevarte:</p>
+          <p class="form-intro">Para calcular producción, votá qué te gustaría llevarte:</p>
 
           <fieldset class="form-group">
             <legend>Opciones disponibles</legend>
 
             <label class="radio-card">
               <input type="radio" name="souvenir" value="utilitario">
-              <span>A. El utilitario: simple, gracioso y de fácil guardado (o descartable sin culpa).</span>
+              <span>A. El utilitario: simple, gracioso y de fácil guardado (o descartable sin culpa)</span>
             </label>
 
             <label class="radio-card">
               <input type="radio" name="souvenir" value="lindo">
-              <span>B. El más lindo: fachero hoy, pero con el tiempo junta polvo, se rompe o molesta.</span>
+              <span>B. El más lindo: fachero hoy, junta polvo mañana, o alguien lo rompe</span>
             </label>
 
             <label class="radio-card">
               <input type="radio" name="souvenir" value="ambos">
-              <span>C. Los quiero a los dos (la ambición ante todo).</span>
+              <span>C. Los quiero a los dos</span>
             </label>
           </fieldset>
         </form>
@@ -265,21 +258,20 @@
       </h2>
 
       <figure class="meme-frame">
-        <!-- COMPLETAR LINK MEME DE SORPRESA / JODA -->
-        <img src="" alt="Meme de sorpresa y festejo">
+        <img src="img/homero-novia.gif" alt="Homero Simpson bajando una escalera con el vestido de novia de Marge">
       </figure>
     </section>
 
     <!-- PANTALLA 11: LLAMADO A LA ACCIÓN FECHA -->
     <section id="agenda" class="slide slide-duffman" aria-labelledby="titulo-agenda">
       <h2 id="titulo-agenda" class="comic-headline">
-        <span>No planifiques vacaciones en cambio de quincena.</span>
-        <span class="highlight-block">Agendate el <time datetime="2027-02-13">13 de febrero</time> para reventarrrrnos.</span>
+        <span>No planifiques vacaciones en cambio de quincena</span>
+        <span class="highlight-block">Agendate el <time datetime="2027-02-13">13 de febrero</time> para
+          rrreventarnos!!!</span>
       </h2>
 
       <figure class="meme-frame">
-        <!-- COMPLETAR LINK MEME DE DUFFMAN -->
-        <img src="" alt="Meme de Duffman festejando">
+        <img src="img/duffman.gif" alt="Meme de Duffman festejando">
       </figure>
     </section>
 
@@ -287,19 +279,17 @@
     <section id="cierre" class="slide slide-cta" aria-labelledby="titulo-cierre">
       <header class="slide-header">
         <h2 id="titulo-cierre" class="comic-headline">Próximamente más info</h2>
-        <p class="subtitle">Más cerca de la fecha te pedimos confirmación definitiva, no te persigas.</p>
+        <p class="subtitle">Más cerca de la fecha te pedimos confirmación definitiva, no te persigas</p>
       </header>
 
       <nav class="cta-actions" aria-label="Opciones de respuesta">
         <!-- COMPLETAR LINK AL CANAL DE DIFUSIÓN DE WHATSAPP -->
-        <a href="" class="retro-btn btn-whatsapp">
-          <span>Quiero saber más</span>
-          <!-- COMPLETAR LINK EMOJI MSN GUIÑO O LENTES -->
-          <img src="" alt="Emoticon MSN guiñando el ojo" class="msn-emoji">
+        <a href="https://chat.whatsapp.com/LV5UGl0C3QC0VMZ6lG3NWX" class="retro-btn btn-whatsapp">
+          <span>Quiero saber más &#128540</span>
         </a>
 
         <a href="#segunda-fecha" class="retro-btn btn-vacation">
-          <span>Tengo vacaciones esa fecha :(</span>
+          <span>Tengo vacaciones esa fecha &#128557</span>
         </a>
       </nav>
     </section>
@@ -308,10 +298,7 @@
     <section id="segunda-fecha" class="slide slide-contingency" aria-labelledby="titulo-contingencia">
       <header class="slide-header">
         <h2 id="titulo-contingencia" class="times-headline">No pasa nada</h2>
-        <p class="subtitle">
-          <span>Armamos segunda fecha como excusa para seguir escabiando.</span>
-          <span>Gracias al calentamiento global, calor no va a faltar.</span>
-        </p>
+        <p class="subtitle"> Armamos segunda fecha como excusa para seguir escabiando. Gracias al calentamiento global, calor no va a faltar.</p>
       </header>
 
       <figure class="sticker-box">
@@ -320,13 +307,11 @@
       </figure>
 
       <nav class="couple-actions" aria-label="Avisar a los novios">
-        <!-- COMPLETAR LINK WHATSAPP DEL NOVIO (EJ: https://wa.me/54911...) -->
-        <a href="" class="retro-btn btn-windows">
+        <a href="https://wa.me/5491150193323" class="retro-btn btn-windows">
           <span>Avisale al novio</span>
         </a>
 
-        <!-- COMPLETAR LINK WHATSAPP DE LA NOVIA (EJ: https://wa.me/54911...) -->
-        <a href="" class="retro-btn btn-windows">
+        <a href="https://wa.me/5491134744105" class="retro-btn btn-windows">
           <span>Avisale a la novia</span>
         </a>
       </nav>
@@ -339,4 +324,5 @@
   </main>
 
 </body>
+
 </html>
