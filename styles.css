@@ -595,13 +595,13 @@ body:has(#elegir-bonus:not(:checked)) #bonus {
 @property --color-1 {
   syntax: "<color>";
   inherits: false;
-  initial-value: #e73c7e;
+  initial-value: #ff1f6d;
 }
 
 @property --color-2 {
   syntax: "<color>";
   inherits: false;
-  initial-value: #2a6fdb;
+  initial-value: #0047ff;
 }
 
 @property --angulo {
@@ -625,18 +625,18 @@ body:has(#elegir-bonus:not(:checked)) #bonus {
 
 /* Un punto por pantalla */
 @keyframes fondo {
-  0% { --color-1: #e73c7e; --color-2: #2a6fdb; --angulo: 135deg; }
-  9.09% { --color-1: #d6249f; --color-2: #333399; --angulo: 160deg; }
-  18.18% { --color-1: #1b3b6f; --color-2: #3a6ea5; --angulo: 180deg; }
-  27.27% { --color-1: #c2476c; --color-2: #b8660a; --angulo: 225deg; }
-  36.36% { --color-1: #6d4f9c; --color-2: #c2476c; --angulo: 200deg; }
-  45.45% { --color-1: #b8660a; --color-2: #2f7f86; --angulo: 160deg; }
-  54.55% { --color-1: #141432; --color-2: #3d2a5c; --angulo: 135deg; }
-  63.64% { --color-1: #4a0072; --color-2: #120024; --angulo: 180deg; }
-  72.73% { --color-1: #c4083a; --color-2: #d9603f; --angulo: 210deg; }
-  81.82% { --color-1: #006fb0; --color-2: #0046d6; --angulo: 270deg; }
-  90.91% { --color-1: #0052d4; --color-2: #4364f7; --angulo: 315deg; }
-  100% { --color-1: #c4202a; --color-2: #b86a0a; --angulo: 360deg; }
+  0% { --color-1: #ff1f6d; --color-2: #0047ff; --angulo: 135deg; }
+  9.09% { --color-1: #e600ac; --color-2: #14006b; --angulo: 270deg; }
+  18.18% { --color-1: #00143d; --color-2: #0095e0; --angulo: 405deg; }
+  27.27% { --color-1: #d10056; --color-2: #e07b00; --angulo: 540deg; }
+  36.36% { --color-1: #4b00c9; --color-2: #ff2e7a; --angulo: 675deg; }
+  45.45% { --color-1: #e06c00; --color-2: #00707a; --angulo: 810deg; }
+  54.55% { --color-1: #05001f; --color-2: #7a1fd1; --angulo: 945deg; }
+  63.64% { --color-1: #8f00ff; --color-2: #08000f; --angulo: 1080deg; }
+  72.73% { --color-1: #e8002e; --color-2: #ff7a1a; --angulo: 1215deg; }
+  81.82% { --color-1: #00a0b8; --color-2: #1400c9; --angulo: 1350deg; }
+  90.91% { --color-1: #0030e0; --color-2: #00b3ff; --angulo: 1485deg; }
+  100% { --color-1: #b0004a; --color-2: #e08a00; --angulo: 1620deg; }
 }
 
 /* Texto claro sobre el fondo; las cajas mantienen el texto oscuro */
