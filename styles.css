@@ -366,6 +366,28 @@ input[type="number"] {
   gap: 1rem;
 }
 
+.btn-abajo {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  z-index: 100;
+  cursor: pointer;
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.btn-abajo[hidden] {
+  display: none;
+}
+
+@keyframes bounce {
+  50% {
+    translate: 0 -0.6rem;
+  }
+}
+
 /* ================= GALERÍAS, MEMES Y TARJETAS DE DATOS ================= */
 .comparison-gallery {
   width: 100%;
