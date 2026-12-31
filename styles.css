@@ -137,6 +137,13 @@ img {
   border-radius: 50%;
   background-color: var(--neon-green);
   box-shadow: 0 0 0.4rem var(--neon-green);
+  animation: titilar 1s ease-in-out infinite;
+}
+
+@keyframes titilar {
+  50% {
+    opacity: 0.2;
+  }
 }
 
 /* Muestra . .. ... sin mover el resto del texto */
