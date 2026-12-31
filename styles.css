@@ -132,6 +132,9 @@ img {
 }
 
 .status-indicator {
+  /* Baja la luz del centro de la caja al centro de las minúsculas */
+  position: relative;
+  top: 0.125em;
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
