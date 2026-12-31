@@ -7,7 +7,8 @@ let timer;
 function wait() {
   btn.hidden = true;
   clearTimeout(timer);
-  timer = setTimeout(() => btn.hidden = !next(), 5000);
+  // En la última sección no hay a dónde ir: no se arma el timer
+  if (next()) timer = setTimeout(() => btn.hidden = false, 5000);
 }
 
 feed.addEventListener('scroll', wait, { passive: true });
