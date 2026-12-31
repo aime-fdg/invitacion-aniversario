@@ -590,26 +590,53 @@ body:has(#elegir-bonus:not(:checked)) #bonus {
   border: 0.1rem solid var(--win-border-dark);
 }
 
-/* ================= FONDO PARALLAX ================= */
-/* Un degradé 6 veces más alto que la pantalla, que se desplaza más lento que el contenido */
-.wrapped-feed {
-  background: linear-gradient(180deg,
-      #e73c7e, #333399, #1b3b6f, #c2476c, #6d4f9c, #b8660a,
-      #141432, #3a005c, #c4083a, #0066d6, #0046b0, #c2471a) 0 0 / 100% 600%;
+/* ================= FONDO SEGÚN EL SCROLL ================= */
+/* Registradas para que el navegador pueda interpolarlas */
+@property --color-1 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #e73c7e;
 }
 
-/* Donde no hay animaciones por scroll, mueve el fondo page.js */
+@property --color-2 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #2a6fdb;
+}
+
+@property --angulo {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+
+.wrapped-feed {
+  background: linear-gradient(var(--angulo), var(--color-1), var(--color-2));
+  /* En pausa: donde no hay animaciones por scroll la avanza page.js */
+  animation: fondo 1s linear both paused;
+}
+
 @supports (animation-timeline: scroll()) {
   .wrapped-feed {
-    animation: fondo 1s linear both;
     animation-timeline: scroll(self);
+    animation-play-state: running;
   }
 }
 
+/* Un punto por pantalla */
 @keyframes fondo {
-  to {
-    background-position: 0 100%;
-  }
+  0% { --color-1: #e73c7e; --color-2: #2a6fdb; --angulo: 135deg; }
+  9.09% { --color-1: #d6249f; --color-2: #333399; --angulo: 160deg; }
+  18.18% { --color-1: #1b3b6f; --color-2: #3a6ea5; --angulo: 180deg; }
+  27.27% { --color-1: #c2476c; --color-2: #b8660a; --angulo: 225deg; }
+  36.36% { --color-1: #6d4f9c; --color-2: #c2476c; --angulo: 200deg; }
+  45.45% { --color-1: #b8660a; --color-2: #2f7f86; --angulo: 160deg; }
+  54.55% { --color-1: #141432; --color-2: #3d2a5c; --angulo: 135deg; }
+  63.64% { --color-1: #4a0072; --color-2: #120024; --angulo: 180deg; }
+  72.73% { --color-1: #c4083a; --color-2: #d9603f; --angulo: 210deg; }
+  81.82% { --color-1: #006fb0; --color-2: #0046d6; --angulo: 270deg; }
+  90.91% { --color-1: #0052d4; --color-2: #4364f7; --angulo: 315deg; }
+  100% { --color-1: #c4202a; --color-2: #b86a0a; --angulo: 360deg; }
 }
 
 /* Texto claro sobre el fondo; las cajas mantienen el texto oscuro */

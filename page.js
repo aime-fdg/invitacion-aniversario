@@ -17,9 +17,10 @@ feed.addEventListener('scroll', wait, { passive: true });
 btn.addEventListener('click', () => next()?.scrollIntoView({ behavior: 'smooth' }));
 wait();
 
-// Fondo parallax para navegadores sin animation-timeline
+// Fondo para navegadores sin animation-timeline
 if (!CSS.supports('animation-timeline: scroll()')) {
+  const [fondo] = feed.getAnimations();
   feed.addEventListener('scroll', () => {
-    feed.style.backgroundPositionY = 100 * feed.scrollTop / (feed.scrollHeight - feed.clientHeight) + '%';
+    fondo.currentTime = 1000 * feed.scrollTop / (feed.scrollHeight - feed.clientHeight);
   }, { passive: true });
 }
