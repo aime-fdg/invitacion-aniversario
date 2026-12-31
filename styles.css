@@ -90,6 +90,8 @@
 }
 
 html {
+  /* Todo lo medido en rem se achica en pantallas bajas */
+  font-size: clamp(10px, 2.4dvh, 16px);
   scroll-behavior: smooth;
 }
 
@@ -115,7 +117,7 @@ img {
   background: linear-gradient(180deg, var(--msn-blue-top) 0%, var(--msn-blue-bottom) 100%);
   color: #ffffff;
   font-family: var(--font-system);
-  font-size: 0.8rem;
+  font-size: max(12px, 0.8rem);
   font-weight: 700;
   padding: 0.4rem 0.8rem;
   display: flex;
@@ -189,17 +191,59 @@ img {
 }
 
 .slide {
-  min-height: 100dvh;
+  height: 100dvh;
+  flex-shrink: 0;
   width: 100%;
   scroll-snap-align: start;
-  padding: 3.5rem 1.25rem 2rem;
+  padding: max(3.5rem, 44px) 1.25rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  gap: 60px;
+  gap: clamp(0.5rem, 4dvh, 60px);
   position: relative;
+}
+
+/* El texto conserva su tamaño; lo que cede espacio son las imágenes */
+.slide > * {
+  flex-shrink: 0;
+}
+
+.slide figure,
+.slide-opt2 .slide-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 1;
+  min-height: 0;
+}
+
+.slide figure > img,
+.slide-header > img {
+  flex: 0 1 auto;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* Pantallas bajas: menos aire y datos en una línea, para darle lugar a las imágenes */
+@media (max-height: 750px) {
+  .slide {
+    gap: clamp(0.5rem, 2dvh, 1rem);
+  }
+
+  .slide .data-card {
+    padding: 0.5rem;
+    gap: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .slide .data-item {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 0.4rem;
+  }
 }
 
 /* ================= TIPOGRAFÍA Y JERARQUÍAS ================= */
@@ -341,7 +385,7 @@ input[type="number"] {
   width: 100%;
   padding: 0.6rem;
   font-family: var(--font-comic);
-  font-size: 1rem;
+  font-size: max(16px, 1rem);
   background-color: #ffffff;
   border-top: 0.15rem solid var(--win-border-dark);
   border-left: 0.15rem solid var(--win-border-dark);
@@ -453,8 +497,18 @@ figure:first-child {
   height: fit-content;
 
   img {
-    height: 45vh;
-    width: fit-content;
+    height: 27dvh;
+    width: auto;
+    max-width: calc(100vw - 4rem);
+    object-fit: contain;
+  }
+}
+
+/* En horizontal las dos fotos van lado a lado y pueden ser más altas */
+@media (min-aspect-ratio: 1/1) {
+  .photo-card img {
+    height: 45dvh;
+    max-width: 40vw;
   }
 }
 
