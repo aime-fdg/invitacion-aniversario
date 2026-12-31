@@ -147,6 +147,12 @@ img {
   scroll-snap-type: y mandatory;
   display: flex;
   flex-direction: column;
+  scrollbar-width: none;
+}
+
+/* Safari anteriores a 18.2 no soportan scrollbar-width */
+.wrapped-feed::-webkit-scrollbar {
+  display: none;
 }
 
 .slide {
