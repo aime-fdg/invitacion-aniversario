@@ -125,13 +125,11 @@ img {
   z-index: 100;
 }
 
-.msn-status {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
+/* vertical-align: middle centra la luz con las letras, sea cual sea la tipografía */
 .status-indicator {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.25rem;
   width: 0.65rem;
   height: 0.65rem;
   border-radius: 50%;
