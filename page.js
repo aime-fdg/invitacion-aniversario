@@ -16,3 +16,10 @@ function wait() {
 feed.addEventListener('scroll', wait, { passive: true });
 btn.addEventListener('click', () => next()?.scrollIntoView({ behavior: 'smooth' }));
 wait();
+
+// Fondo parallax para navegadores sin animation-timeline
+if (!CSS.supports('animation-timeline: scroll()')) {
+  feed.addEventListener('scroll', () => {
+    feed.style.backgroundPositionY = 100 * feed.scrollTop / (feed.scrollHeight - feed.clientHeight) + '%';
+  }, { passive: true });
+}
