@@ -1,4 +1,4 @@
-// Muestra el botón "abajo" tras 5 segundos sin scroll
+// Muestra el botón "Siguiente..." tras 5 segundos sin scroll
 const feed = document.querySelector('.wrapped-feed');
 const btn = document.getElementById('abajo');
 const next = () => [...feed.children].find(s => s.getBoundingClientRect().top > 1);
