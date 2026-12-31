@@ -522,7 +522,7 @@ figure:first-child {
 }
 
 .mode-pills {
-  border: 0;
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -530,36 +530,13 @@ figure:first-child {
   max-width: 24rem;
 }
 
-.mode-pills label {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  text-align: left;
-  cursor: pointer;
+.mode-pills li {
   color: #000000;
   background-color: #ffffff;
   border: 0.15rem solid #000000;
   padding: 0.65rem;
   font-weight: 700;
   box-shadow: 0.25rem 0.25rem 0 #000000;
-}
-
-.mode-pills label:has(:checked) {
-  background-color: var(--neon-yellow);
-}
-
-.mode-pills input {
-  flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
-  accent-color: #000000;
-}
-
-/* Cada opción sin tildar oculta su pantalla */
-body:has(#elegir-opcion-1:not(:checked)) #opcion-1,
-body:has(#elegir-opcion-2:not(:checked)) #opcion-2,
-body:has(#elegir-bonus:not(:checked)) #bonus {
-  display: none;
 }
 
 .highlight-block {
@@ -658,7 +635,7 @@ body:has(#elegir-bonus:not(:checked)) #bonus {
 .punchline,
 .highlight-block,
 .date-correction ins,
-.mode-pills label,
+.mode-pills li,
 .msn-footer-bar,
 .wordart-headline {
   text-shadow: none;
